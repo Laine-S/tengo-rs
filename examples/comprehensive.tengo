@@ -1,0 +1,251 @@
+fmt := import("fmt")
+
+// ==========================================
+// Test 1: Basic variables and arithmetic
+// ==========================================
+a := 10
+b := 20
+c := a + b
+fmt.println("Test 1 - Arithmetic:", c == 30 ? "PASS" : "FAIL")
+
+d := a * b - 5
+fmt.println("Test 1 - Complex expr:", d == 195 ? "PASS" : "FAIL")
+
+e := 17 % 5
+fmt.println("Test 1 - Modulo:", e == 2 ? "PASS" : "FAIL")
+
+f := 100 / 3
+fmt.println("Test 1 - Integer div:", f == 33 ? "PASS" : "FAIL")
+
+// ==========================================
+// Test 2: String operations
+// ==========================================
+s1 := "Hello"
+s2 := "World"
+s3 := s1 + ", " + s2 + "!"
+fmt.println("Test 2 - String concat:", s3 == "Hello, World!" ? "PASS" : "FAIL")
+fmt.println("Test 2 - String length:", len(s3) == 13 ? "PASS" : "FAIL")
+
+// ==========================================
+// Test 3: Array operations
+// ==========================================
+arr := [10, 20, 30, 40, 50]
+fmt.println("Test 3 - Array length:", len(arr) == 5 ? "PASS" : "FAIL")
+fmt.println("Test 3 - Array index:", arr[2] == 30 ? "PASS" : "FAIL")
+fmt.println("Test 3 - Array last:", arr[4] == 50 ? "PASS" : "FAIL")
+
+// Array append
+arr2 := append(arr, 60)
+fmt.println("Test 3 - Append:", len(arr2) == 6 ? "PASS" : "FAIL")
+
+// ==========================================
+// Test 4: Map operations
+// ==========================================
+m := {
+    name: "Alice",
+    age: 30,
+    city: "Tokyo"
+}
+fmt.println("Test 4 - Map access:", m.name == "Alice" ? "PASS" : "FAIL")
+fmt.println("Test 4 - Map age:", m.age == 30 ? "PASS" : "FAIL")
+fmt.println("Test 4 - Map index:", m["city"] == "Tokyo" ? "PASS" : "FAIL")
+
+// ==========================================
+// Test 5: For-in loops
+// ==========================================
+// Single variable: gets value
+nums := [1, 2, 3, 4, 5]
+sum := 0
+for v in nums {
+    sum += v
+}
+fmt.println("Test 5 - For-in value:", sum == 15 ? "PASS" : "FAIL")
+
+// Two variables: key, value
+sum2 := 0
+idx_sum := 0
+for i, v in nums {
+    sum2 += v
+    idx_sum += i
+}
+fmt.println("Test 5 - For-in key+value:", sum2 == 15 && idx_sum == 10 ? "PASS" : "FAIL")
+
+// For-in over string
+char_count := 0
+for ch in "hello" {
+    char_count++
+}
+fmt.println("Test 5 - For-in string:", char_count == 5 ? "PASS" : "FAIL")
+
+// ==========================================
+// Test 6: For loop (C-style)
+// ==========================================
+total := 0
+for i := 0; i < 10; i++ {
+    total += i
+}
+fmt.println("Test 6 - C-style for:", total == 45 ? "PASS" : "FAIL")
+
+// ==========================================
+// Test 7: Functions
+// ==========================================
+add := func(x, y) {
+    return x + y
+}
+fmt.println("Test 7 - Function:", add(3, 4) == 7 ? "PASS" : "FAIL")
+
+// Recursive function
+fib := func(n) {
+    if n <= 1 {
+        return n
+    }
+    return fib(n-1) + fib(n-2)
+}
+fmt.println("Test 7 - Recursion:", fib(10) == 55 ? "PASS" : "FAIL")
+
+// Closure
+make_counter := func() {
+    count := 0
+    return func() {
+        count++
+        return count
+    }
+}
+counter := make_counter()
+counter()
+counter()
+r := counter()
+fmt.println("Test 7 - Closure:", r == 3 ? "PASS" : "FAIL")
+
+// ==========================================
+// Test 8: If/else
+// ==========================================
+x := 42
+result := ""
+if x > 50 {
+    result = "big"
+} else if x > 30 {
+    result = "medium"
+} else {
+    result = "small"
+}
+fmt.println("Test 8 - If/else:", result == "medium" ? "PASS" : "FAIL")
+
+// ==========================================
+// Test 9: Ternary operator
+// ==========================================
+val := 10 > 5 ? "yes" : "no"
+fmt.println("Test 9 - Ternary:", val == "yes" ? "PASS" : "FAIL")
+
+// ==========================================
+// Test 10: Comparison and logical operators
+// ==========================================
+fmt.println("Test 10 - And:", (true && true) == true ? "PASS" : "FAIL")
+fmt.println("Test 10 - Or:", (false || true) == true ? "PASS" : "FAIL")
+fmt.println("Test 10 - Not:", (!false) == true ? "PASS" : "FAIL")
+fmt.println("Test 10 - LE:", (5 <= 5) == true ? "PASS" : "FAIL")
+fmt.println("Test 10 - GE:", (5 >= 4) == true ? "PASS" : "FAIL")
+fmt.println("Test 10 - NE:", (5 != 4) == true ? "PASS" : "FAIL")
+
+// ==========================================
+// Test 11: Type conversions
+// ==========================================
+fmt.println("Test 11 - int():", int("42") == 42 ? "PASS" : "FAIL")
+fmt.println("Test 11 - string():", string(42) == "42" ? "PASS" : "FAIL")
+fmt.println("Test 11 - float():", float("3.14") > 3.0 ? "PASS" : "FAIL")
+
+// ==========================================
+// Test 12: Type checking
+// ==========================================
+fmt.println("Test 12 - is_int:", is_int(42) ? "PASS" : "FAIL")
+fmt.println("Test 12 - is_string:", is_string("hi") ? "PASS" : "FAIL")
+fmt.println("Test 12 - is_array:", is_array([1,2]) ? "PASS" : "FAIL")
+fmt.println("Test 12 - is_map:", is_map({a: 1}) ? "PASS" : "FAIL")
+fmt.println("Test 12 - is_bool:", is_bool(true) ? "PASS" : "FAIL")
+fmt.println("Test 12 - is_undefined:", is_undefined(undefined) ? "PASS" : "FAIL")
+
+// ==========================================
+// Test 13: Break and continue
+// ==========================================
+break_val := 0
+for i := 0; i < 100; i++ {
+    if i >= 5 {
+        break
+    }
+    break_val = i
+}
+fmt.println("Test 13 - Break:", break_val == 4 ? "PASS" : "FAIL")
+
+cont_sum := 0
+for i := 0; i < 10; i++ {
+    if i % 2 == 0 {
+        continue
+    }
+    cont_sum += i
+}
+fmt.println("Test 13 - Continue:", cont_sum == 25 ? "PASS" : "FAIL")
+
+// ==========================================
+// Test 14: Variadic functions
+// ==========================================
+sum_all := func(...args) {
+    s := 0
+    for v in args {
+        s += v
+    }
+    return s
+}
+fmt.println("Test 14 - Variadic:", sum_all(1, 2, 3, 4) == 10 ? "PASS" : "FAIL")
+
+// ==========================================
+// Test 15: Error values
+// ==========================================
+e1 := error("something went wrong")
+fmt.println("Test 15 - Error:", is_error(e1) ? "PASS" : "FAIL")
+
+// ==========================================
+// Test 16: Immutable values
+// ==========================================
+im_arr := immutable([1, 2, 3])
+fmt.println("Test 16 - Immutable:", is_array(im_arr) ? "PASS" : "FAIL")
+
+// ==========================================
+// Test 17: Sprintf
+// ==========================================
+formatted := format("Hello %s, you are %d years old", "Bob", 25)
+fmt.println("Test 17 - Format:", formatted == "Hello Bob, you are 25 years old" ? "PASS" : "FAIL")
+
+// ==========================================
+// Test 18: Multi-line arrays
+// ==========================================
+multi_arr := [
+    100,
+    200,
+    300
+]
+fmt.println("Test 18 - Multi-line array:", len(multi_arr) == 3 && multi_arr[1] == 200 ? "PASS" : "FAIL")
+
+// ==========================================
+// Test 19: Nested data structures
+// ==========================================
+nested := {
+    users: [
+        {name: "Alice", age: 30},
+        {name: "Bob", age: 25}
+    ]
+}
+fmt.println("Test 19 - Nested:", nested.users[0].name == "Alice" ? "PASS" : "FAIL")
+fmt.println("Test 19 - Nested2:", nested.users[1].age == 25 ? "PASS" : "FAIL")
+
+// ==========================================
+// Test 20: Stdlib math
+// ==========================================
+math := import("math")
+fmt.println("Test 20 - Math abs:", math.abs(-5) == 5 ? "PASS" : "FAIL")
+fmt.println("Test 20 - Math max:", math.max(3, 7) == 7.0 ? "PASS" : "FAIL")
+fmt.println("Test 20 - Math min:", math.min(3, 7) == 3.0 ? "PASS" : "FAIL")
+
+// ==========================================
+// Final summary
+// ==========================================
+fmt.println("\n=== All tests completed ===")

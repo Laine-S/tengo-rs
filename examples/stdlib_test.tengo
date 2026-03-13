@@ -1,0 +1,185 @@
+fmt := import("fmt")
+math := import("math")
+text := import("text")
+base64 := import("base64")
+hex := import("hex")
+json := import("json")
+rand := import("rand")
+
+pass := 0
+fail := 0
+
+check := func(name, result) {
+    if result {
+        pass++
+    } else {
+        fail++
+        fmt.println("FAIL:", name)
+    }
+}
+
+// ==========================================
+// Math module tests
+// ==========================================
+check("math.abs", math.abs(-42) == 42)
+check("math.abs float", math.abs(-3.14) == 3.14)
+check("math.ceil", math.ceil(3.2) == 4.0)
+check("math.floor", math.floor(3.8) == 3.0)
+check("math.sqrt", math.sqrt(16.0) == 4.0)
+check("math.pow", math.pow(2.0, 10.0) == 1024.0)
+check("math.max", math.max(3, 7) == 7.0)
+check("math.min", math.min(3, 7) == 3.0)
+check("math.pi", math.pi > 3.14 && math.pi < 3.15)
+check("math.e", math.e > 2.71 && math.e < 2.72)
+check("math.log", math.log(math.e) > 0.99 && math.log(math.e) < 1.01)
+check("math.log10", math.log10(100.0) == 2.0)
+
+// ==========================================
+// Text module tests
+// ==========================================
+check("text.contains", text.contains("hello world", "world"))
+check("text.has_prefix", text.has_prefix("hello", "hel"))
+check("text.has_suffix", text.has_suffix("hello", "llo"))
+check("text.to_upper", text.to_upper("hello") == "HELLO")
+check("text.to_lower", text.to_lower("HELLO") == "hello")
+check("text.trim_space", text.trim_space("  hello  ") == "hello")
+check("text.split", len(text.split("a,b,c", ",")) == 3)
+check("text.join", text.join(["a", "b", "c"], "-") == "a-b-c")
+check("text.replace", text.replace("hello world", "world", "tengo", -1) == "hello tengo")
+check("text.count", text.count("hello", "l") == 2)
+check("text.index", text.index("hello", "ll") == 2)
+check("text.repeat", text.repeat("ab", 3) == "ababab")
+
+// ==========================================
+// Base64 module tests
+// ==========================================
+encoded := base64.encode(bytes("Hello, World!"))
+check("base64.encode", is_string(encoded))
+decoded := base64.decode(encoded)
+check("base64.decode", string(decoded) == "Hello, World!")
+
+// ==========================================
+// Hex module tests
+// ==========================================
+hex_encoded := hex.encode(bytes("Hi"))
+check("hex.encode", hex_encoded == "4869")
+hex_decoded := hex.decode(hex_encoded)
+check("hex.decode", string(hex_decoded) == "Hi")
+
+// ==========================================
+// JSON module tests
+// ==========================================
+json_str := json.encode({name: "Alice", age: 30})
+check("json.encode", is_string(json_str))
+parsed := json.decode(json_str)
+check("json.decode name", parsed.name == "Alice")
+
+// ==========================================
+// Rand module tests
+// ==========================================
+r := rand.int()
+check("rand.int", is_int(r))
+r2 := rand.intn(100)
+check("rand.intn", r2 >= 0 && r2 < 100)
+r3 := rand.float()
+check("rand.float", r3 >= 0.0 && r3 < 1.0)
+
+// ==========================================
+// String operations
+// ==========================================
+s := "Hello, World!"
+check("string index", s[0] == 'H')
+check("string slice", s[0:5] == "Hello")
+check("string slice end", s[7:] == "World!")
+
+// ==========================================
+// Array operations
+// ==========================================
+arr := [5, 3, 1, 4, 2]
+check("copy array", len(copy(arr)) == 5)
+
+// Range
+r_arr := range(5)
+check("range(5)", len(r_arr) == 5)
+check("range values", r_arr[0] == 0 && r_arr[4] == 4)
+
+// Splice
+arr2 := [1, 2, 3, 4, 5]
+// Test delete
+d := delete(copy({a: 1, b: 2}), "a")
+check("delete map key", !is_undefined(d))
+
+// ==========================================
+// Type conversions
+// ==========================================
+check("int->float", float(42) == 42.0)
+check("float->int", int(3.14) == 3)
+check("int->string", string(42) == "42")
+check("float->string", string(3.14) == "3.14")
+check("bool->string", string(true) == "true")
+check("char->string", string('A') == "A")
+check("string->bytes", len(bytes("hello")) == 5)
+check("char->int", int('A') == 65)
+check("int->char", char(65) == 'A')
+
+// ==========================================
+// Builtin functions
+// ==========================================
+check("type_name int", type_name(42) == "int")
+check("type_name string", type_name("hi") == "string")
+check("type_name array", type_name([1]) == "array")
+check("type_name map", type_name({a: 1}) == "map")
+check("type_name float", type_name(3.14) == "float")
+check("type_name bool", type_name(true) == "bool")
+check("type_name char", type_name('a') == "char")
+check("type_name undefined", type_name(undefined) == "undefined")
+
+// ==========================================
+// Edge cases
+// ==========================================
+// Nested closures
+make_adder := func(x) {
+    return func(y) {
+        return x + y
+    }
+}
+add5 := make_adder(5)
+add10 := make_adder(10)
+check("closure adder 5", add5(3) == 8)
+check("closure adder 10", add10(3) == 13)
+
+// Higher-order functions
+apply := func(f, x) {
+    return f(x)
+}
+double := func(x) { return x * 2 }
+check("higher-order", apply(double, 21) == 42)
+
+// Empty for loop
+count := 0
+for count < 3 {
+    count++
+}
+check("while loop", count == 3)
+
+// Map iteration
+m := {x: 1, y: 2, z: 3}
+map_sum := 0
+for k, v in m {
+    map_sum += v
+}
+check("map iteration", map_sum == 6)
+
+// Nested for loops
+matrix_sum := 0
+for i := 0; i < 3; i++ {
+    for j := 0; j < 3; j++ {
+        matrix_sum += i * 3 + j
+    }
+}
+check("nested loops", matrix_sum == 36)
+
+// ==========================================
+// Summary
+// ==========================================
+fmt.println(format("\n=== Results: %d passed, %d failed ===", pass, fail))

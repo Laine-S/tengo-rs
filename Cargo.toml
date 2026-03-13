@@ -1,0 +1,30 @@
+[package]
+name = "tengo-rs"
+version = "0.1.0"
+edition = "2021"
+description = "A fast, secure scripting language - Rust implementation of Tengo"
+license = "MIT"
+repository = "https://github.com/peeweep/tengo-rs"
+authors = ["peeweep"]
+keywords = ["scripting", "language", "interpreter", "vm", "tengo"]
+categories = ["compilers"]
+readme = "README.md"
+
+[dependencies]
+chrono = "0.4"
+rand = "0.8"
+base64 = "0.22"
+hex = "0.4"
+serde_json = "1"
+rustyline = "14"
+bincode = "1"
+serde = { version = "1", features = ["derive"] }
+regex = "1"
+lazy_static = "1"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

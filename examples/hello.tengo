@@ -1,0 +1,40 @@
+fmt := import("fmt")
+
+fmt.println("Hello, World from tengo-rs!")
+
+a := 10
+b := 20
+c := a + b
+fmt.println("a + b =", c)
+
+// Test array and for loop
+arr := [1, 2, 3, 4, 5]
+sum := 0
+for i, v in arr {
+    sum += v
+}
+fmt.println("Sum of array:", sum)
+
+// Test string operations
+name := "Tengo-RS"
+fmt.println("Name:", name, "Length:", len(name))
+
+// Test function
+add := func(x, y) {
+    return x + y
+}
+fmt.println("add(3, 4) =", add(3, 4))
+
+// Test map
+person := {
+    name: "Alice",
+    age: 30
+}
+fmt.println("Person:", person.name, "age:", person.age)
+
+// Test conditional
+if c > 25 {
+    fmt.println("c is greater than 25")
+} else {
+    fmt.println("c is not greater than 25")
+}

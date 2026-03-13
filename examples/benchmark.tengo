@@ -1,0 +1,90 @@
+fmt := import("fmt")
+times := import("times")
+
+// ==========================================
+// Benchmark 1: Fibonacci (recursive)
+// ==========================================
+fib := func(n) {
+    if n <= 1 {
+        return n
+    }
+    return fib(n-1) + fib(n-2)
+}
+
+start := times.now()
+result := fib(30)
+elapsed := times.since(start)
+fmt.println(format("Fibonacci(30) = %d, took %s", result, elapsed))
+
+// ==========================================
+// Benchmark 2: Loop arithmetic
+// ==========================================
+start = times.now()
+sum := 0
+for i := 0; i < 1000000; i++ {
+    sum += i
+}
+elapsed = times.since(start)
+fmt.println(format("Sum 1M = %d, took %s", sum, elapsed))
+
+// ==========================================
+// Benchmark 3: Array operations
+// ==========================================
+start = times.now()
+arr := []
+for i := 0; i < 10000; i++ {
+    arr = append(arr, i)
+}
+total := 0
+for v in arr {
+    total += v
+}
+elapsed = times.since(start)
+fmt.println(format("Array 10K sum = %d, took %s", total, elapsed))
+
+// ==========================================
+// Benchmark 4: Map operations
+// ==========================================
+start = times.now()
+m := {}
+for i := 0; i < 10000; i++ {
+    m[string(i)] = i
+}
+map_sum := 0
+for k, v in m {
+    map_sum += v
+}
+elapsed = times.since(start)
+fmt.println(format("Map 10K sum = %d, took %s", map_sum, elapsed))
+
+// ==========================================
+// Benchmark 5: String concatenation
+// ==========================================
+start = times.now()
+s := ""
+for i := 0; i < 1000; i++ {
+    s += "x"
+}
+elapsed = times.since(start)
+fmt.println(format("String concat 1K len = %d, took %s", len(s), elapsed))
+
+// ==========================================
+// Benchmark 6: Closure performance
+// ==========================================
+start = times.now()
+make_counter := func() {
+    count := 0
+    return func() {
+        count++
+        return count
+    }
+}
+counter := make_counter()
+for i := 0; i < 100000; i++ {
+    counter()
+}
+final_val := counter()
+elapsed = times.since(start)
+fmt.println(format("Closure 100K calls, final = %d, took %s", final_val, elapsed))
+
+fmt.println("\nBenchmark complete.")

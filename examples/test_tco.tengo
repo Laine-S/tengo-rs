@@ -1,0 +1,17 @@
+// Test tail call optimization
+// Without TCO, this would cause a stack overflow (100K deep recursion)
+countdown := func(n) {
+    if n <= 0 {
+        return "done"
+    }
+    return countdown(n - 1)
+}
+
+result := countdown(100000)
+if result == "done" {
+    fmt := import("fmt")
+    fmt.println("TCO test: PASS (100K deep tail recursion)")
+} else {
+    fmt := import("fmt")
+    fmt.println("TCO test: FAIL")
+}
